@@ -68,6 +68,10 @@ class MaintenanceModeCommand extends WP_CLI_Command {
 	 *     $ wp maintenance-mode activate
 	 *     Enabling Maintenance mode...
 	 *     Success: Activated Maintenance mode.
+	 *
+	 * @param array<int, string>   $_          Positional arguments. Unused.
+	 * @param array{force?: bool}  $assoc_args Associative arguments.
+	 * @return void
 	 */
 	public function activate( $_, $assoc_args ) {
 		if ( $this->get_maintenance_mode_status() && ! WP_CLI\Utils\get_flag_value( $assoc_args, 'force' ) ) {
@@ -168,6 +172,7 @@ class MaintenanceModeCommand extends WP_CLI_Command {
 	 * @return WP_Filesystem_Base
 	 */
 	protected function init_wp_filesystem() {
+		/** @var WP_Filesystem_Base $wp_filesystem */
 		global $wp_filesystem;
 		WP_Filesystem();
 
