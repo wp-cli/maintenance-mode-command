@@ -1,5 +1,5 @@
 parameters:
-  level: 9
+  level: 10
   paths:
     - src
     - maintenance-mode-command.php
@@ -10,7 +10,6 @@ parameters:
     - tests/phpstan/scan-files.php
   treatPhpDocTypesAsCertain: false
   ignoreErrors:
-    - identifier: missingType.parameter
     - identifier: missingType.return
   dynamicConstantNames:
     - ABSPATH
